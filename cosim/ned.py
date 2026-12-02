@@ -1,17 +1,13 @@
 """
 cosim.ned: Escrita do DynamicNetwork.ned a partir de uma topologia.
 
-Fonte única da geração do NED: o scenario.py (modo Mosaik, com o
-`mosaikBridge`) e o cosim.ieee13 (modo de consulta, com o `servidorConsulta`)
-escrevem a rede pela mesma função.
+A rede do modo de consulta, com o `servidorConsulta` que atende o simulador
+Mosaik de comunicação por ZeroMQ, sai daqui pelo cosim.ieee13.
 """
 
 import os
 
-__all__ = ['PONTES', 'escrever_ned']
-
-# Módulo de ponte com o mundo externo -> nome da instância no NED
-PONTES = {'MosaikBridge': 'mosaikBridge', 'ServidorConsulta': 'servidorConsulta'}
+__all__ = ['escrever_ned']
 
 
 def _canal(link):
@@ -23,26 +19,22 @@ def _canal(link):
     return f"{link['tipo']} {{ {corpo} }}"
 
 
-def escrever_ned(agentes_info, links, arquivo_saida, ponte='MosaikBridge'):
+def escrever_ned(agentes_info, links, arquivo_saida):
     """Escreve o DynamicNetwork.ned.
 
     agentes_info : list[dict], cada item tem 'id', 'x', 'y'.
     links        : list[dict], 'origem', 'destino', 'tipo' e, opcional, 'params'
                    (valores já como literais NED, por exemplo {'per_enlace': '0.15'}).
-    ponte        : 'MosaikBridge' (co-simulação passo a passo) ou 'ServidorConsulta'
-                   (consulta por mensagem).
 
     A escrita é atômica (arquivo .tmp + os.replace): o OMNeT++ espera o arquivo
     aparecer e não pode ler uma versão pela metade.
     """
-    if ponte not in PONTES:
-        raise ValueError(f'ponte desconhecida: {ponte!r} ({", ".join(PONTES)})')
     os.makedirs(os.path.dirname(os.path.abspath(arquivo_saida)), exist_ok=True)
     arquivo_tmp = arquivo_saida + '.tmp'
     with open(arquivo_tmp, 'w', encoding='utf-8') as f:
         f.write("network DynamicNetwork\n{\n")
         f.write("    submodules:\n")
-        f.write(f"        {PONTES[ponte]}: {ponte};\n\n")
+        f.write("        servidorConsulta: ServidorConsulta;\n\n")
 
         for ag in agentes_info:
             f.write(f"        {ag['id']}: AgentNode {{\n")

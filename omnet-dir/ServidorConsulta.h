@@ -1,17 +1,15 @@
 /**
  * @file ServidorConsulta.h
- * @brief Modo de consulta por mensagem: a rede do TSCC como servidor de rotas.
+ * @brief O lado OMNeT++ da rede de comunicação na co-simulação do OpenTES.
  *
- * O MosaikBridge transporta as mensagens no passo do Mosaik. No mercado
- * transativo do OpenTES a negociação inteira acontece dentro de UM passo de
- * 15 min, com o relógio da co-simulação parado, então não há passo onde
- * encaixar as mensagens. Neste modo cada envio de um agente vira uma consulta
- * ZMQ {origem, destino, bytes}: o servidor injeta um AgentPacket no AgentNode de
- * origem, a simulação o leva pelos mesmos nós, filas e canais da topologia, e a
- * resposta traz o atraso, o descarte e os saltos daquela mensagem.
+ * O OMNeT++ roda em processo e laço próprios e só conversa, por ZeroMQ, com o
+ * simulador Mosaik de comunicação (`mosaik-dir/omnet_consulta.py`), que está no
+ * laço do Mosaik com os demais simuladores. Cada mensagem dos agentes chega
+ * como uma consulta {origem, destino, bytes}: o servidor injeta um AgentPacket
+ * no AgentNode de origem, a simulação o leva pelos nós, filas e canais da
+ * topologia, e a resposta traz o atraso, o descarte e os saltos dela.
  *
- * O contrato é o do servidor de rotas do co-simulation-opentes
- * (`comm-opentes/Tisch.cc`): {"action": "route", "src", "dst", "bytes"} ->
+ * Contrato: {"action": "route", "src", "dst", "bytes"} ->
  * {"status", "dropped", "delay", "hops", "frames"}, mais "info" e "stop".
  */
 #ifndef SERVIDOR_CONSULTA_H

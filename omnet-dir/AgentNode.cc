@@ -17,8 +17,7 @@
 #include "AgentPacket_m.h"
 
 // Extensões do OpenTES (canais da tese, roteamento por ETX, consulta por
-// mensagem): só entram quando o arquivo existe. O teste de física C++ do
-// repositório copia apenas este arquivo e compila o modelo original.
+// mensagem), em ExtensaoOpenTES.h. Sem o arquivo, compila o modelo original.
 #if __has_include("ExtensaoOpenTES.h")
 #include "ExtensaoOpenTES.h"
 #define TSCC_OPENTES 1

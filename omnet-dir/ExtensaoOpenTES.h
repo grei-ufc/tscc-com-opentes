@@ -16,8 +16,8 @@
  *  - Nomes dos agentes PADE lidos de arquivo (`arquivo_nomes`) e a regra
  *    "nome -> agent_<nome em minúsculas>".
  *
- * O AgentNode.cc só inclui este arquivo quando ele existe (`__has_include`), o
- * que mantém o teste de física C++ do repositório compilando o modelo original.
+ * O AgentNode.cc só inclui este arquivo quando ele existe (`__has_include`);
+ * sem ele, compila o modelo original do repositório.
  */
 #ifndef EXTENSAO_OPENTES_H
 #define EXTENSAO_OPENTES_H

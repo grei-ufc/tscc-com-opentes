@@ -2,8 +2,8 @@
 cosim.radio: Modelo de propagação da rede LPWA da tese (Melo, 2022, seção 6.1.5).
 
 Usado pelos canais `Link_6TiSCH_TSCH` e `Link_WiSUN_FAN` (Profiles.ned) e pela
-topologia em malha da IEEE 13 barras. É o modelo do servidor 6TiSCH do
-co-simulation-opentes (`comm-opentes/Tisch.cc`):
+topologia em malha da IEEE 13 barras. É o modelo do servidor 6TiSCH que o
+co-simulation-opentes usava antes desta integração (`comm-opentes/Tisch.cc`):
 
   - RSSI pelo modelo de Friis em 915 MHz, menos uma uniforme de 0 a 40 dB
     (Pister-Hack), sorteada UMA vez por enlace: variação de longo prazo do

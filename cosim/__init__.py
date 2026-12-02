@@ -1,11 +1,11 @@
 """
-cosim — Fonte única de verdade compartilhada pelos componentes da co-simulação.
+cosim: montagem da rede de comunicação que o OMNeT++ simula.
 
-  catalogo    topologias e tecnologias de enlace (rótulos, cores, mapeamentos)
-  canais      leitura dos perfis de canal de omnet-dir/Profiles.ned
-  topologias  montagem das redes (nós, posições e enlaces) de cada topologia
+  topologias  a rede sobre o caso (nós, posições e enlaces) e os canais da tese
+  radio       modelo de propagação da tese (Friis, Pister-Hack, PER)
+  ned         escrita do DynamicNetwork.ned
+  ieee13      `python -m cosim.ieee13`: a rede do modo de consulta
 
-É usado no host (menus, testes) e dentro dos containers pade e mosaik_master,
-onde o docker-compose.yml monta esta pasta em /opt/cosim (PYTHONPATH).
-Só depende da biblioteca padrão do Python.
+Roda dentro do contêiner do OMNeT++, antes da compilação. Só depende da
+biblioteca padrão do Python.
 """
