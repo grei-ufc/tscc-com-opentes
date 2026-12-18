@@ -1,0 +1,181 @@
+site_name: IRIS
+site_description: Documentação completa da plataforma de co-simulação multiagente x rede de comunicação do GREI-UFC (projeto OpenTES).
+site_url: https://grei-ufc.github.io/tscc-com-opentes/
+repo_url: https://github.com/grei-ufc/tscc-com-opentes
+repo_name: grei-ufc/tscc-com-opentes
+
+theme:
+  name: material
+  logo: assets/LOGO.png
+  favicon: assets/favicon.ico
+  language: pt-BR
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    # Modo claro: verde escuro
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Mudar para modo escuro
+    # Modo escuro: verde
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Mudar para modo claro
+  icon:
+    repo: fontawesome/brands/github
+    annotation: material/plus-circle
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.path
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.tabs.link
+    - content.tooltips
+    - content.code.copy
+    - content.code.annotate
+    - content.footnote.tooltips
+
+extra_css:
+  - stylesheets/extra.css
+
+copyright: "© GREI-UFC — Grupo de Redes Elétricas Inteligentes · Projeto OpenTES · Licença MIT"
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/grei-ufc/tscc-com-opentes
+      name: Repositório no GitHub
+    - icon: fontawesome/solid/book
+      link: https://grei-ufc.github.io/docs-grei/
+      name: Guia de Projetos Computacionais do GREI
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths:
+            - api-src/mosaik-dir
+            - api-src/pade-agents
+          options:
+            show_source: true
+            show_root_heading: true
+            show_root_full_path: false
+            heading_level: 3
+            members_order: source
+            docstring_section_style: list
+            show_signature_annotations: false
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - abbr
+  - def_list
+  - footnotes
+  - pymdownx.snippets:
+      auto_append:
+        - includes/abreviacoes.md
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.caret
+  - pymdownx.tilde
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - Início: index.md
+
+  - Explicação (Conceitos):
+      - "Visão geral e arquitetura": explanation/visao-geral.md
+      - "Sincronismo lock-step (Mosaik + ZeroMQ)": explanation/sincronismo-lockstep.md
+      - "Camada cognitiva: PADE e FIPA-ACL": explanation/camada-cognitiva-pade.md
+      - "Física de rede no OMNeT++": explanation/fisica-de-rede.md
+      - "Roteamento multi-salto (BFS)": explanation/roteamento-multi-salto.md
+      - "Topologias e Smart Grids": explanation/topologias-smart-grid.md
+      - "Reprodutibilidade na co-simulação": explanation/reprodutibilidade-cosim.md
+
+  - Tutoriais (Mãos à obra):
+      - "1. Sua primeira simulação (Streamlit)": tutorials/primeira-simulacao-streamlit.md
+      - "2. Simulação pelo terminal (CLI)": tutorials/simulacao-via-terminal.md
+      - "3. Lendo os dashboards": tutorials/lendo-os-dashboards.md
+      - "4. Redes Árvore e Híbrida (IEC 61850 / AMI)": tutorials/topologias-arvore-hibrida.md
+
+  - Guias (How-to):
+      - Executar e operar:
+          - "Instalar os pré-requisitos": how-to/instalar-prerequisitos.md
+          - "Executar com docker compose (sem menu)": how-to/executar-docker-compose.md
+          - "Escolher a tecnologia de cada enlace": how-to/tecnologia-por-enlace.md
+          - "Reproduzir um experimento": how-to/reproduzir-experimento.md
+          - "Exportar e editar os gráficos (SVG)": how-to/exportar-graficos.md
+          - "Alterar o número de passos": how-to/alterar-numero-de-passos.md
+          - "Depurar a co-simulação": how-to/depurar-cosimulacao.md
+      - Estender a plataforma:
+          - "Adicionar um perfil de canal": how-to/adicionar-perfil-de-canal.md
+          - "Criar uma nova topologia": how-to/adicionar-nova-topologia.md
+          - "Programar o comportamento dos agentes PADE": how-to/comportamento-agentes-pade.md
+          - "Ajustar o modelo físico (C++)": how-to/ajustar-modelo-fisico.md
+      - Qualidade e documentação:
+          - "Rodar testes e usar o emulador": how-to/rodar-testes-emulador.md
+          - "Contribuir com esta documentação": how-to/contribuir-documentacao.md
+
+  - Referência:
+      - "Variáveis de ambiente": reference/variaveis-ambiente.md
+      - "Docker Compose e Dockerfiles": reference/docker-compose-dockerfiles.md
+      - "Estrutura de arquivos": reference/estrutura-arquivos.md
+      - "Perfis de canal (Profiles.ned)": reference/perfis-de-canal.md
+      - "Protocolo ZeroMQ Mosaik ↔ OMNeT++": reference/protocolo-zmq.md
+      - "Artefatos gerados (JSON/CSV/SVG)": reference/artefatos-gerados.md
+      - "Módulos OMNeT++ (C++/NED/msg)": reference/modulos-omnet.md
+      - "Interfaces de operação (CLI e Streamlit)": reference/interfaces-menu.md
+      - "Suíte de testes": reference/testes.md
+      - API Python:
+          - "Mosaik (scenario, wrapper, coletor)": reference/api-mosaik.md
+          - "Agentes PADE": reference/api-pade.md
+          - "Dashboards (plot_results)": reference/api-dashboards.md
+      - "Scripts legados": reference/scripts-legados.md
+      - "Discrepâncias conhecidas": reference/discrepancias-conhecidas.md
+      - "Solução de problemas (FAQ)": reference/solucao-problemas.md
+      - "Glossário": reference/glossario.md
